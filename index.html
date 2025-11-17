@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS - On-Demand & Subscription-Based Domestic Helper Web Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --bg-color: #ffffff;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+            --code-bg: #f3f4f6;
+            --success-color: #059669;
+            --warning-color: #d97706;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid var(--border-color);
+            padding: 1rem 2rem;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-light);
+            padding: 2rem;
+            margin: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .toc h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .toc-item a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-item .number {
+            background: var(--primary-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        section h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        section h4 {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        /* Code blocks */
+        code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Print styles */
+        @media print {
+            nav, .back-to-top {
+                display: none;
+            }
+            
+            section {
+                page-break-inside: avoid;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Software Requirements Specification</h1>
+            <p>On-Demand & Subscription-Based Domestic Helper Web Application</p>
+        </header>
+
+        <nav>
+            <a href="#toc">📑 Table of Contents</a> | 
+            <a href="#introduction">Introduction</a> | 
+            <a href="#system-overview">System Overview</a> | 
+            <a href="#data-model">Data Model</a>
+        </nav>
+
+        <div class="toc" id="toc">
+            <h2>📑 Table of Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item">
+                    <a href="#introduction">
+                        <span class="number">1</span>
+                        <span>Introduction</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#system-overview">
+                        <span class="number">2</span>
+                        <span>System Overview</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#user-roles">
+                        <span class="number">3</span>
+                        <span>User Roles</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#customer-app">
+                        <span class="number">4</span>
+                        <span>Customer App Requirements</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#subscription-system">
+                        <span class="number">5</span>
+                        <span>Subscription System</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#ratings-reviews">
+                        <span class="number">6</span>
+                        <span>Ratings & Reviews</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#whatsapp-integration">
+                        <span class="number">7</span>
+                        <span>WhatsApp Integration</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#admin-panel">
+                        <span class="number">8</span>
+                        <span>Admin Panel</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#business-rules">
+                        <span class="number">9</span>
+                        <span>Business Rules</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#data-model">
+                        <span class="number">10</span>
+                        <span>Data Model</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#non-functional">
+                        <span class="number">11</span>
+                        <span>Non-Functional Requirements</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#open-points">
+                        <span class="number">12</span>
+                        <span>Open Points</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <!-- Section 1: Introduction -->
+            <section id="introduction">
+                <h2>1. Introduction</h2>
+                
+                <h3>1.1 Purpose</h3>
+                <p>This document is the Software Requirements Specification (SRS) for the On-Demand and Subscription-Based Domestic Helper Web Application. It outlines the functional and non-functional requirements for building a complete booking, subscription, notification, and admin management system.</p>
+
+                <h3>1.2 Intended Users</h3>
+                <ul>
+                    <li>Product Managers</li>
+                    <li>Developers (Frontend, Backend)</li>
+                    <li>UI/UX Designers</li>
+                    <li>QA Engineers</li>
+                    <li>Operations & Support Teams</li>
+                    <li>Finance & Admin Staff</li>
+                </ul>
+
+                <h3>1.3 Scope</h3>
+                <p>The system includes:</p>
+                <ul>
+                    <li>Customer-facing booking web app (on-demand + subscription)</li>
+                    <li>Booking engine & calendar-based slot management</li>
+                    <li>Subscription creation, billing, pausing, resuming, renewal</li>
+                    <li>Ratings & reviews system</li>
+                    <li>WhatsApp Business API notifications</li>
+                    <li>Admin Panel for configuration, operations & reporting</li>
+                </ul>
+            </section>
+
+            <!-- Section 2: System Overview -->
+            <section id="system-overview">
+                <h2>2. System Overview</h2>
+                <p>The platform consists of four major subsystems:</p>
+
+                <h3>2.1 Customer Web Application</h3>
+                <ul>
+                    <li>Browse services</li>
+                    <li>On-demand booking</li>
+                    <li>Subscription plan creation</li>
+                    <li>Manage profile & addresses</li>
+                    <li>View booking history</li>
+                    <li>Rate completed services</li>
+                    <li>Receive WhatsApp/SMS/Email notifications</li>
+                </ul>
+
+                <h3>2.2 Admin Panel</h3>
+                <ul>
+                    <li>Booking management</li>
+                    <li>Customer management</li>
+                    <li>Subscription oversight</li>
+                    <li>Slot & pricing configuration</li>
+                    <li>Payment & finance reports</li>
+                    <li>Ratings & reviews moderation</li>
+                    <li>WhatsApp template configuration</li>
+                </ul>
+
+                <h3>2.3 Backend APIs</h3>
+                <ul>
+                    <li>Authentication</li>
+                    <li>Booking engine</li>
+                    <li>Subscription scheduler</li>
+                    <li>Payment gateway integration</li>
+                    <li>Notification engine (WhatsApp/SMS/Email)</li>
+                    <li>Reporting APIs</li>
+                </ul>
+
+                <h3>2.4 External Integrations</h3>
+                <ul>
+                    <li>WhatsApp Business API</li>
+                    <li>Payment Gateway (UPI, Cards, Netbanking)</li>
+                    <li>Email/SMS Gateway</li>
+                </ul>
+            </section>
+
+            <!-- Section 3: User Roles -->
+            <section id="user-roles">
+                <h2>3. User Roles</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Responsibilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Customer</strong></td>
+                            <td>Books on-demand services, creates & manages subscription plans, manages profile & addresses, views booking history, rates completed services</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Super Admin</strong></td>
+                            <td>Full access to system configurations, manages admin users, access to all reports</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Operations Manager</strong></td>
+                            <td>Manages bookings & assignments, handles customer support escalations, oversees subscription scheduling</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Finance Role</strong></td>
+                            <td>Views revenue reports, handles refunds, downloads settlement files</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Support Staff</strong></td>
+                            <td>Handles customer queries, limited access to customer profiles & booking management</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Customer App Requirements -->
+            <section id="customer-app">
+                <h2>4. Customer App Requirements</h2>
+
+                <h3>4.1 Registration & Login</h3>
+                <ul>
+                    <li>Mobile OTP login</li>
+                    <li>Email + password login</li>
+                    <li>Forgot password</li>
+                    <li>Session management</li>
+                </ul>
+
+                <h3>4.2 Profile Management</h3>
+                <ul>
+                    <li>Edit personal details</li>
+                    <li>Add/manage multiple addresses</li>
+                    <li>Mark default address</li>
+                    <li>Special instructions</li>
+                </ul>
+
+                <h3>4.3 Service Catalog</h3>
+                <ul>
+                    <li>View list of services</li>
+                    <li>View pricing & duration</li>
+                    <li>Filter & sort</li>
+                    <li>Add multiple services to booking</li>
+                </ul>
+
+                <h3>4.4 On-Demand Booking</h3>
+                <ul>
+                    <li>Select service(s)</li>
+                    <li>Select address</li>
+                    <li>Choose date & slot</li>
+                    <li>View real-time availability</li>
+                    <li>View price breakdown</li>
+                </ul>
+
+                <h3>4.5 Payments</h3>
+                <ul>
+                    <li>UPI, cards, net banking, wallets</li>
+                    <li>COD (optional)</li>
+                    <li>Payment retries</li>
+                    <li>Invoice generation</li>
+                </ul>
+
+                <h3>4.6 Booking Management</h3>
+                <ul>
+                    <li>View upcoming & past bookings</li>
+                    <li>Reschedule within cut-off</li>
+                    <li>Cancel with cancellation rules</li>
+                </ul>
+
+                <h3>4.7 Booking History</h3>
+                <ul>
+                    <li>Full transaction history</li>
+                    <li>Download invoice</li>
+                </ul>
+
+                <h3>4.8 Ratings & Reviews</h3>
+                <ul>
+                    <li>Rate after completion</li>
+                    <li>Submit 1–5 stars + review text</li>
+                    <li>Edit within time window</li>
+                </ul>
+
+                <h3>4.9 Notifications</h3>
+                <ul>
+                    <li>WhatsApp</li>
+                    <li>SMS</li>
+                    <li>Email</li>
+                    <li>Reminders, confirmations, cancellations</li>
+                </ul>
+            </section>
+
+            <!-- Section 5: Subscription System -->
+            <section id="subscription-system">
+                <h2>5. Subscription System</h2>
+
+                <h3>5.1 Subscription Creation</h3>
+                <ul>
+                    <li>Select services</li>
+                    <li>Choose frequency: daily/weekly/custom</li>
+                    <li>Choose slot preference</li>
+                    <li>Select start date</li>
+                    <li>Select address</li>
+                    <li>Review generated occurrences</li>
+                </ul>
+
+                <h3>5.2 Subscription Processing</h3>
+                <ul>
+                    <li>Auto-generate bookings</li>
+                    <li>Validate slot availability</li>
+                    <li>Highlight unavailable days</li>
+                    <li>Ask confirmation before finalizing</li>
+                </ul>
+
+                <h3>5.3 Billing Modes</h3>
+                
+                <h4>Prepaid Mode</h4>
+                <ul>
+                    <li>User pays for entire cycle upfront</li>
+                    <li>Refund rules configurable</li>
+                </ul>
+
+                <h4>Per-Visit Billing</h4>
+                <ul>
+                    <li>Each occurrence billed individually</li>
+                </ul>
+
+                <h3>5.4 Subscription Management</h3>
+                <ul>
+                    <li>View active subscriptions</li>
+                    <li>Pause subscription</li>
+                    <li>Resume subscription</li>
+                    <li>Cancel subscription</li>
+                    <li>Auto-renewal (if enabled)</li>
+                </ul>
+
+                <h3>5.5 Subscription Rules</h3>
+                <ul>
+                    <li>Minimum lock-in (optional)</li>
+                    <li>Maximum pauses allowed</li>
+                    <li>Minimum notice required</li>
+                    <li>Refund/credit logic for missed visits</li>
+                </ul>
+            </section>
+
+            <!-- Section 6: Ratings & Reviews -->
+            <section id="ratings-reviews">
+                <h2>6. Ratings & Reviews</h2>
+
+                <h3>6.1 Rating Flow</h3>
+                <ul>
+                    <li>Triggered after service completion</li>
+                    <li>WhatsApp message link sent</li>
+                    <li>Rate from 1–5 stars</li>
+                    <li>Optional review text</li>
+                    <li>Editable within 24 hours</li>
+                </ul>
+
+                <h3>6.2 Display Rules</h3>
+                <ul>
+                    <li>Show service average rating</li>
+                    <li>Show total number of reviews</li>
+                    <li>No helper-specific ratings (helpers hidden)</li>
+                </ul>
+
+                <h3>6.3 Admin Controls</h3>
+                <ul>
+                    <li>View all ratings</li>
+                    <li>Filter by date, service, score</li>
+                    <li>Flag inappropriate reviews</li>
+                    <li>Add internal tags/notes</li>
+                </ul>
+
+                <h3>6.4 Analytics</h3>
+                <ul>
+                    <li>Average rating per service</li>
+                    <li>Complaint keyword clustering</li>
+                    <li>Trend charts over time</li>
+                </ul>
+            </section>
+
+            <!-- Section 7: WhatsApp Integration -->
+            <section id="whatsapp-integration">
+                <h2>7. WhatsApp Business API Integration</h2>
+
+                <h3>7.1 Notification Types</h3>
+                <ul>
+                    <li>Registration confirmation</li>
+                    <li>Booking confirmation</li>
+                    <li>Payment status updates</li>
+                    <li>Booking reminders</li>
+                    <li>Reschedule notifications</li>
+                    <li>Cancellation alerts</li>
+                    <li>Subscription activation</li>
+                    <li>Subscription renewal reminders</li>
+                    <li>Rating & review request</li>
+                </ul>
+
+                <h3>7.2 WhatsApp Message Templates</h3>
+                <ul>
+                    <li>Managed via WhatsApp Business Manager</li>
+                    <li>Each template must be pre-approved</li>
+                    <li>Versioned</li>
+                    <li>Referenced by template ID</li>
+                </ul>
+
+                <h3>7.3 Notification Delivery Rules</h3>
+                <div class="info-box">
+                    <strong>Primary channel:</strong> WhatsApp<br>
+                    <strong>Fallback channels:</strong>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>SMS (if WhatsApp fails)</li>
+                        <li>Email</li>
+                    </ul>
+                </div>
+
+                <h3>7.4 Admin Panel Controls</h3>
+                <ul>
+                    <li>Configure WhatsApp credentials</li>
+                    <li>Enable/disable WhatsApp channel</li>
+                    <li>Template management dashboard</li>
+                    <li>Message logs with status tracking</li>
+                </ul>
+
+                <h3>7.5 Logs & Monitoring</h3>
+                <p>Record:</p>
+                <ul>
+                    <li>To (masked)</li>
+                    <li>Template name</li>
+                    <li>Delivery status: Sent / Delivered / Failed</li>
+                    <li>Timestamp</li>
+                </ul>
+
+                <h3>7.6 Opt-In/Opt-Out Rules</h3>
+                <ul>
+                    <li>Customer may opt out of WhatsApp if required</li>
+                    <li>Default opt-in at registration unless legally restricted</li>
+                </ul>
+            </section>
+
+            <!-- Section 8: Admin Panel -->
+            <section id="admin-panel">
+                <h2>8. Admin Panel Requirements</h2>
+
+                <h3>8.1 Authentication & Roles</h3>
+                <ul>
+                    <li>Admin login via email + password</li>
+                    <li>Role-Based Access Control (RBAC):
+                        <ul>
+                            <li>Super Admin</li>
+                            <li>Operations Manager</li>
+                            <li>Finance</li>
+                            <li>Support Staff</li>
+                        </ul>
+                    </li>
+                    <li>Optional 2FA</li>
+                </ul>
+
+                <h3>8.2 Dashboard</h3>
+                <ul>
+                    <li>Today's bookings count</li>
+                    <li>Revenue summary (day/week/month)</li>
+                    <li>Upcoming bookings</li>
+                    <li>Subscription statistics</li>
+                    <li>Quick actions (create booking, search customer)</li>
+                </ul>
+
+                <h3>8.3 Customer Management</h3>
+                <ul>
+                    <li>Search by name, phone, email, customer ID</li>
+                    <li>View profile details</li>
+                    <li>Edit customer information</li>
+                    <li>View addresses</li>
+                    <li>View all bookings</li>
+                    <li>View subscriptions</li>
+                    <li>Add admin notes/tags</li>
+                </ul>
+
+                <h3>8.4 Booking Management</h3>
+                <ul>
+                    <li>Search bookings by ID/date/customer</li>
+                    <li>Edit booking (admin override)</li>
+                    <li>Reschedule booking</li>
+                    <li>Cancel booking</li>
+                    <li>Mark as completed/no-show</li>
+                    <li>Add internal comments</li>
+                </ul>
+
+                <h3>8.5 Subscription Management</h3>
+                <ul>
+                    <li>View all subscriptions</li>
+                    <li>Modify subscription details</li>
+                    <li>Pause/resume subscription</li>
+                    <li>Cancel subscription</li>
+                    <li>View linked bookings</li>
+                </ul>
+
+                <h3>8.6 Service & Pricing Management</h3>
+                <ul>
+                    <li>Add new services</li>
+                    <li>Modify existing services</li>
+                    <li>Configure pricing & tax</li>
+                    <li>Activate/deactivate services</li>
+                    <li>Configure addons/variants</li>
+                </ul>
+
+                <h3>8.7 Slot & Capacity Management</h3>
+                <ul>
+                    <li>Configure working hours</li>
+                    <li>Configure slot duration</li>
+                    <li>Set slot capacity per area</li>
+                    <li>Block slots for holidays/maintenance</li>
+                    <li>Configure cut-off rules for:
+                        <ul>
+                            <li>Booking</li>
+                            <li>Rescheduling</li>
+                            <li>Cancellation</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>8.8 Payment & Finance</h3>
+                <ul>
+                    <li>View payment logs</li>
+                    <li>Filter by status (Success/Failed/Refunded)</li>
+                    <li>Manual refund initiation</li>
+                    <li>Export finance reports (CSV/Excel)</li>
+                    <li>Settlement summaries</li>
+                </ul>
+
+                <h3>8.9 Ratings & Reviews Moderation</h3>
+                <ul>
+                    <li>View all reviews</li>
+                    <li>Filter by date/service/rating</li>
+                    <li>Flag or hide reviews</li>
+                    <li>Add internal notes</li>
+                    <li>Rating analytics dashboard</li>
+                </ul>
+
+                <h3>8.10 Notification Management</h3>
+                <ul>
+                    <li>WhatsApp template configuration</li>
+                    <li>SMS & email template editor</li>
+                    <li>View notification logs</li>
+                    <li>Enable/disable each channel</li>
+                </ul>
+
+                <h3>8.11 Audit Logs</h3>
+                <ul>
+                    <li>Track all admin actions</li>
+                    <li>Filters: date range, admin user, entity modified</li>
+                    <li>Export logs for compliance</li>
+                </ul>
+            </section>
+
+            <!-- Section 9: Business Rules -->
+            <section id="business-rules">
+                <h2>9. Business Rules</h2>
+
+                <h3>9.1 Booking Rules</h3>
+                <ul>
+                    <li>Minimum booking lead time: configurable (e.g., 2 hours)</li>
+                    <li>Slot capacity must not exceed defined limits</li>
+                    <li>Address must fall within serviceable pincode zones</li>
+                </ul>
+
+                <h3>9.2 Rescheduling Rules</h3>
+                <ul>
+                    <li>Rescheduling allowed only before cut-off period (e.g., 4 hours before slot)</li>
+                    <li>Same services must be retained unless admin overrides</li>
+                    <li>Price adjustments handled via payment gateway or wallet logic</li>
+                </ul>
+
+                <h3>9.3 Cancellation Rules</h3>
+                <div class="warning-box">
+                    <strong>Cancellation Policy:</strong>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Cancellations allowed only before cut-off (e.g., 3 hours before slot)</li>
+                        <li>Full refund before cut-off</li>
+                        <li>No refund after cut-off (configurable)</li>
+                        <li>Refunds processed via payment gateway APIs or manual admin action</li>
+                    </ul>
+                </div>
+
+                <h3>9.4 Subscription Rules</h3>
+                <ul>
+                    <li>Optional lock-in period (e.g., 1 month)</li>
+                    <li>Maximum pauses per cycle (configurable)</li>
+                    <li>Minimum 24-hour notice before pause</li>
+                    <li>Refund rules for prepaid plans:
+                        <ul>
+                            <li>Partial refund for unused sessions</li>
+                            <li>No refund after a certain threshold (configurable)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>9.5 Rating Rules</h3>
+                <ul>
+                    <li>One rating per booking</li>
+                    <li>Editable within 24 hours</li>
+                    <li>Reviews must be moderated if flagged</li>
+                </ul>
+
+                <h3>9.6 Notification Rules</h3>
+                <ul>
+                    <li>WhatsApp is primary notification channel</li>
+                    <li>SMS/Email used as fallback</li>
+                    <li>Templates must follow approval process</li>
+                </ul>
+
+                <h3>9.7 Compliance</h3>
+                <div class="info-box">
+                    <strong>Legal Requirements:</strong>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>DPDP Act compliance for user data handling</li>
+                        <li>Consent required for WhatsApp messaging if legally mandated</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 10: Data Model -->
+            <section id="data-model">
+                <h2>10. Data Model (High-Level Entities)</h2>
+
+                <h3>10.1 User</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>name</td><td>String</td></tr>
+                        <tr><td>mobile</td><td>String</td></tr>
+                        <tr><td>email</td><td>String</td></tr>
+                        <tr><td>password_hash</td><td>String</td></tr>
+                        <tr><td>status</td><td>Enum</td></tr>
+                        <tr><td>created_at</td><td>Timestamp</td></tr>
+                        <tr><td>updated_at</td><td>Timestamp</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.2 Address</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>flat_number</td><td>String</td></tr>
+                        <tr><td>building_name</td><td>String</td></tr>
+                        <tr><td>street</td><td>String</td></tr>
+                        <tr><td>locality</td><td>String</td></tr>
+                        <tr><td>pincode</td><td>String</td></tr>
+                        <tr><td>landmark</td><td>String</td></tr>
+                        <tr><td>floor</td><td>Integer</td></tr>
+                        <tr><td>lift_available</td><td>Boolean</td></tr>
+                        <tr><td>special_instructions</td><td>Text</td></tr>
+                        <tr><td>is_default</td><td>Boolean</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.3 Service</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>name</td><td>String</td></tr>
+                        <tr><td>category</td><td>String</td></tr>
+                        <tr><td>description</td><td>Text</td></tr>
+                        <tr><td>price</td><td>Decimal</td></tr>
+                        <tr><td>pricing_type</td><td>Enum (hourly/visit/package)</td></tr>
+                        <tr><td>duration</td><td>Integer (minutes)</td></tr>
+                        <tr><td>active</td><td>Boolean</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.4 Booking</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>address_id</td><td>Foreign Key</td></tr>
+                        <tr><td>booking_items</td><td>Related</td></tr>
+                        <tr><td>date</td><td>Date</td></tr>
+                        <tr><td>slot_start</td><td>Time</td></tr>
+                        <tr><td>slot_end</td><td>Time</td></tr>
+                        <tr><td>status</td><td>Enum</td></tr>
+                        <tr><td>payment_id</td><td>Foreign Key</td></tr>
+                        <tr><td>created_at</td><td>Timestamp</td></tr>
+                        <tr><td>updated_at</td><td>Timestamp</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.5 BookingItem</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>booking_id</td><td>Foreign Key</td></tr>
+                        <tr><td>service_id</td><td>Foreign Key</td></tr>
+                        <tr><td>quantity</td><td>Integer</td></tr>
+                        <tr><td>unit_price</td><td>Decimal</td></tr>
+                        <tr><td>total_price</td><td>Decimal</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.6 Subscription</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>address_id</td><td>Foreign Key</td></tr>
+                        <tr><td>plan_type</td><td>String</td></tr>
+                        <tr><td>frequency_pattern</td><td>String</td></tr>
+                        <tr><td>preferred_slot_start</td><td>Time</td></tr>
+                        <tr><td>preferred_slot_end</td><td>Time</td></tr>
+                        <tr><td>billing_mode</td><td>Enum</td></tr>
+                        <tr><td>status</td><td>Enum (active/paused/cancelled)</td></tr>
+                        <tr><td>metadata</td><td>JSON</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.7 SubscriptionBookingLink</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>subscription_id</td><td>Foreign Key</td></tr>
+                        <tr><td>booking_id</td><td>Foreign Key</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.8 Payment</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>booking_id</td><td>Foreign Key</td></tr>
+                        <tr><td>amount</td><td>Decimal</td></tr>
+                        <tr><td>tax_amount</td><td>Decimal</td></tr>
+                        <tr><td>discount</td><td>Decimal</td></tr>
+                        <tr><td>payment_method</td><td>String</td></tr>
+                        <tr><td>payment_status</td><td>Enum</td></tr>
+                        <tr><td>transaction_id</td><td>String</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.9 RatingReview</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>booking_id</td><td>Foreign Key</td></tr>
+                        <tr><td>service_id</td><td>Foreign Key</td></tr>
+                        <tr><td>rating_value</td><td>Integer (1-5)</td></tr>
+                        <tr><td>review_text</td><td>Text</td></tr>
+                        <tr><td>status</td><td>Enum</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.10 AdminUser</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>name</td><td>String</td></tr>
+                        <tr><td>email</td><td>String</td></tr>
+                        <tr><td>role</td><td>Enum</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.11 AuditLog</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>admin_user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>entity_name</td><td>String</td></tr>
+                        <tr><td>entity_id</td><td>String</td></tr>
+                        <tr><td>action</td><td>String</td></tr>
+                        <tr><td>details_json</td><td>JSON</td></tr>
+                        <tr><td>created_at</td><td>Timestamp</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>10.12 NotificationLog</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>id</td><td>Primary Key</td></tr>
+                        <tr><td>user_id</td><td>Foreign Key</td></tr>
+                        <tr><td>booking_id</td><td>Foreign Key</td></tr>
+                        <tr><td>channel</td><td>Enum</td></tr>
+                        <tr><td>template_name</td><td>String</td></tr>
+                        <tr><td>status</td><td>Enum</td></tr>
+                        <tr><td>sent_at</td><td>Timestamp</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Non-Functional Requirements -->
+            <section id="non-functional">
+                <h2>11. Non-Functional Requirements</h2>
+
+                <h3>11.1 Performance</h3>
+                <div class="success-box">
+                    <ul style="margin: 0;">
+                        <li>Support at least 100+ concurrent users (Phase 1)</li>
+                        <li>API response time &lt; 2 seconds</li>
+                        <li>Page load &lt; 3 seconds on 4G</li>
+                    </ul>
+                </div>
+
+                <h3>11.2 Security</h3>
+                <ul>
+                    <li>HTTPS-only</li>
+                    <li>Password hashing (bcrypt/argon2)</li>
+                    <li>CSRF protection</li>
+                    <li>Input validation</li>
+                    <li>JWT-based authentication for APIs</li>
+                    <li>Compliance with DPDP Act</li>
+                </ul>
+
+                <h3>11.3 Reliability</h3>
+                <ul>
+                    <li>99% uptime SLA</li>
+                    <li>Daily automated backups</li>
+                    <li>Error logging & alerts</li>
+                </ul>
+
+                <h3>11.4 Scalability</h3>
+                <ul>
+                    <li>Support horizontal scaling</li>
+                    <li>Stateless backend services</li>
+                    <li>Caching layer (Redis recommended)</li>
+                </ul>
+
+                <h3>11.5 Maintainability</h3>
+                <ul>
+                    <li>Clean folder structure</li>
+                    <li>Modular architecture</li>
+                    <li>Swagger/OpenAPI API documentation</li>
+                    <li>Git versioning with CI/CD support</li>
+                </ul>
+
+                <h3>11.6 Usability</h3>
+                <ul>
+                    <li>Mobile-first responsive UI</li>
+                    <li>Accessible (WCAG AA recommended)</li>
+                    <li>Clear error messages & validations</li>
+                </ul>
+            </section>
+
+            <!-- Section 12: Open Points -->
+            <section id="open-points">
+                <h2>12. Open Points</h2>
+                <p>These items require clarification or future decision-making:</p>
+
+                <h3>12.1 Subscription Details</h3>
+                <ul>
+                    <li>Should predefined subscription plans be offered?</li>
+                    <li>Should custom subscriptions allow multiple services per plan?</li>
+                </ul>
+
+                <h3>12.2 Refund Policies</h3>
+                <ul>
+                    <li>Rules for prepaid subscription cancellation</li>
+                    <li>Whether unused visits convert into wallet credits</li>
+                </ul>
+
+                <h3>12.3 Helper Assignment Logic</h3>
+                <ul>
+                    <li>Manual assignment only (Phase 1)?</li>
+                    <li>Auto-assignment engine in future?</li>
+                </ul>
+
+                <h3>12.4 Serviceable Areas</h3>
+                <ul>
+                    <li>Which cities/regions go live first?</li>
+                    <li>Future multi-city pricing rules</li>
+                </ul>
+
+                <h3>12.5 Notifications</h3>
+                <ul>
+                    <li>Whether two-way WhatsApp chat is required</li>
+                    <li>Whether WhatsApp chatbot should be added later</li>
+                </ul>
+
+                <h3>12.6 Additional Features (Future Scope)</h3>
+                <div class="info-box">
+                    <strong>Future Considerations:</strong>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Helper mobile app</li>
+                        <li>Loyalty/points system</li>
+                        <li>Geo-tracking</li>
+                        <li>Emergency quick-booking</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Development Recommendations -->
+            <section>
+                <h2>Recommended Development Stack</h2>
+                
+                <h3>Frontend</h3>
+                <ul>
+                    <li><strong>Framework:</strong> Next.js / React</li>
+                    <li><strong>Styling:</strong> Tailwind CSS / Material-UI</li>
+                    <li><strong>State Management:</strong> Redux / Zustand</li>
+                </ul>
+
+                <h3>Backend</h3>
+                <ul>
+                    <li><strong>Framework:</strong> Node.js / NestJS</li>
+                    <li><strong>API:</strong> RESTful / GraphQL</li>
+                    <li><strong>Authentication:</strong> JWT / OAuth2</li>
+                </ul>
+
+                <h3>Database</h3>
+                <ul>
+                    <li><strong>Primary:</strong> PostgreSQL / Supabase</li>
+                    <li><strong>Cache:</strong> Redis</li>
+                </ul>
+
+                <h3>External Services</h3>
+                <ul>
+                    <li><strong>Messaging:</strong> Twilio / Meta WhatsApp API</li>
+                    <li><strong>Payments:</strong> Razorpay / Stripe</li>
+                    <li><strong>Email:</strong> SendGrid / AWS SES</li>
+                </ul>
+
+                <h3>Suggested Project Structure</h3>
+                <div class="info-box">
+                    <code style="display: block; white-space: pre; font-size: 0.85rem;">
+/project
+ ├── /apps
+ │   ├── /customer-web
+ │   └── /admin-panel
+ │
+ ├── /backend
+ │   ├── /services
+ │   ├── /modules
+ │   └── /notifications
+ │
+ └── /docs
+     ├── 01-introduction.md
+     ├── 02-system-overview.md
+     └── ... etc
+                    </code>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 SRS Documentation - On-Demand & Subscription-Based Domestic Helper Web Application</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Generated for development and stakeholder review</p>
+        </footer>
+    </div>
+
+    <a href="#toc" class="back-to-top" title="Back to Top">↑</a>
+</body>
+</html>
